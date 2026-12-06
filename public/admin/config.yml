@@ -1,0 +1,123 @@
+# Admin page for thirdline.uk (Decap CMS). Docs: https://decapcms.org/docs/
+# Saving an entry here commits content/projects.json to GitHub, and Vercel
+# then redeploys the site.
+
+backend:
+  name: github
+  repo: OddFutureDaniel/daniel-portfolio
+  branch: main
+  base_url: https://thirdline.uk
+  auth_endpoint: api/decap/auth
+  commit_messages:
+    update: "Update portfolio entries"
+
+# Uploads go to the same Cloudinary account the existing media uses.
+media_library:
+  name: cloudinary
+  output_filename_only: false
+  config:
+    cloud_name: dzkjoraha
+    api_key: "761676451777859"
+    multiple: false
+
+media_folder: public/uploads
+
+site_url: https://thirdline.uk
+display_url: https://thirdline.uk
+logo_url: /thirdlinelogoblack.svg
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    editor:
+      preview: false
+    files:
+      - name: projects
+        label: Portfolio entries
+        file: content/projects.json
+        format: json
+        fields:
+          - name: lastUpdated
+            label: Last update
+            hint: Shown under the list as "LAST UPDATE". Change it when you add an entry.
+            widget: datetime
+            format: YYYY-MM-DD
+            date_format: DD MMM YYYY
+            time_format: false
+            picker_utc: true
+
+          - name: projects
+            label: Entries
+            label_singular: entry
+            hint: Drag entries to change the order they appear on the site.
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.client}} · {{fields.year}}"
+            fields:
+              - { name: client, label: Client, widget: string }
+              - { name: year, label: Year, widget: string, hint: "e.g. 2026" }
+              - { name: type, label: Type, widget: string, hint: "e.g. Website or Website/Identity" }
+              - { name: tech, label: Technology / platform, widget: string, hint: "e.g. Shopify or Next.js, Tailwind" }
+              - { name: description, label: Description, widget: text }
+
+              - name: carousel
+                label: Images and videos
+                widget: object
+                fields:
+                  - name: items
+                    label: Media
+                    label_singular: image or video
+                    widget: list
+                    summary: "{{fields.type}} · {{fields.alt}}"
+                    fields:
+                      - name: type
+                        label: Kind
+                        widget: select
+                        options: [image, video]
+                        default: image
+                      - name: src
+                        label: File
+                        widget: file
+                        hint: Upload to or pick from Cloudinary.
+                      - name: alt
+                        label: Description for screen readers
+                        widget: string
+                        required: false
+                      - name: poster
+                        label: Video cover image (optional)
+                        widget: file
+                        required: false
+                        hint: Leave empty to use the video's first frame.
+                      - name: frameWidth
+                        label: Slot width (desktop)
+                        widget: number
+                        value_type: int
+                        required: false
+                        hint: "Leave empty for the default: 600 for images, 650 for videos."
+                      - name: imageWidth
+                        label: Media width inside the slot (desktop)
+                        widget: number
+                        value_type: int
+                        required: false
+                        hint: Leave empty to fill the slot.
+                      - name: mobile
+                        label: Phone sizes (optional)
+                        widget: object
+                        collapsed: true
+                        required: false
+                        fields:
+                          - { name: frameWidth, label: Slot width, widget: number, value_type: int, required: false }
+                          - { name: imageWidth, label: Media width, widget: number, value_type: int, required: false }
+                  - name: frameHeight
+                    label: Carousel height (desktop)
+                    widget: number
+                    value_type: int
+                    default: 385
+                    required: false
+                  - name: mobileFrameHeight
+                    label: Carousel height (phone)
+                    widget: number
+                    value_type: int
+                    default: 400
+                    required: false

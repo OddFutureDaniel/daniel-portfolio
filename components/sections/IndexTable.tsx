@@ -4,7 +4,16 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { GridContainer } from '../ui/GridContainer'
 import { ProjectDetails } from '../ui/ProjectDetails'
-import { PROJECT_LIST } from '@/components/ui/projects'
+import { PROJECT_LIST, LAST_UPDATED } from '@/components/ui/projects'
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+
+// "2026-02-09" -> "09 FEB 26"
+function formatUpdated(value?: string) {
+  const m = value?.match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (!m) return value ?? ''
+  return `${m[3]} ${MONTHS[Number(m[2]) - 1]} ${m[1].slice(2)}`
+}
 
 export default function IndexTable() {
   const [expandedRow, setExpandedRow] = useState<number | null>(2)
@@ -92,7 +101,7 @@ export default function IndexTable() {
 
       <div className=" !mx-6 !border-t !border-[#d9d9d9] !pt-2">
         <span className="!ml-4">LAST UPDATE:</span>
-        <span className="!ml-1.5">09 FEB 26</span>
+        <span className="!ml-1.5">{formatUpdated(LAST_UPDATED)}</span>
       </div>
     </section>
   )

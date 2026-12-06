@@ -18,6 +18,21 @@ const ContentSecurityPolicy = `
   upgrade-insecure-requests;
 `.replace(/\s{2,}/g, " ").trim();
 
+// The admin page (/admin) loads Decap CMS and Cloudinary's media library
+// from their own servers and talks to GitHub, so it gets a looser policy.
+const AdminContentSecurityPolicy = `
+  default-src 'self' https: data: blob:;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://*.cloudinary.com;
+  style-src 'self' 'unsafe-inline' https:;
+  img-src 'self' data: blob: https:;
+  media-src 'self' blob: https:;
+  connect-src 'self' https://api.github.com https://*.cloudinary.com https://unpkg.com;
+  frame-src https://*.cloudinary.com;
+  object-src 'none';
+  base-uri 'self';
+  frame-ancestors 'self';
+`.replace(/\s{2,}/g, " ").trim();
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
@@ -46,7 +61,26 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Listed after the site-wide rule so it replaces that CSP on /admin.
+        source: "/admin/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: AdminContentSecurityPolicy },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/admin",
+        headers: [
+          { key: "Content-Security-Policy", value: AdminContentSecurityPolicy },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
+  },
+
+  async rewrites() {
+    return [{ source: "/admin", destination: "/admin/index.html" }];
   },
 };
 

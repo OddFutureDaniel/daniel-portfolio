@@ -2,6 +2,17 @@
   "lastUpdated": "2026-02-09",
   "projects": [
     {
+      "carousel": {
+        "frameHeight": 385,
+        "mobileFrameHeight": 400
+      },
+      "client": "Dermapure Clinical LTD",
+      "year": "2026",
+      "type": "Website",
+      "tech": "Shopify Plus",
+      "description": "Ongoing web development for Dermapure, a national B2B skincare distributor. After migrating the store to Shopify Plus and launching a custom internal app that automates the team's daily tasks, Dermapure had its best month on record: orders up 27%, ordering clinics up 24% and net sales up 9% year on year."
+    },
+    {
       "year": "2026",
       "client": "Third Line",
       "type": "Website/Identity",

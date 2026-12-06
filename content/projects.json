@@ -71,15 +71,8 @@
           },
           {
             "type": "video",
-            "poster": "https://res.cloudinary.com/dzkjoraha/video/upload/so_1,f_jpg,q_auto/JaffasSabaSR_hnxl1t_ii1w2d.jpg",
-            "src": "https://res.cloudinary.com/dzkjoraha/video/upload/fl_progressive,q_auto/JaffasSabaSR_hnxl1t_ii1w2d.mp4",
-            "alt": "Video of Jaffa Saba Portfolio Site",
-            "frameWidth": 650,
-            "imageWidth": 580,
-            "mobile": {
-              "frameWidth": 500,
-              "imageWidth": 420
-            }
+            "src": "https://res.cloudinary.com/dzkjoraha/video/upload/v1796589761/Screen_Recording_2026-12-06_at_18.19.02_wkxmnj.mov",
+            "alt": "Video of Jaffa Saba website"
           },
           {
             "type": "image",

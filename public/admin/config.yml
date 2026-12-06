@@ -17,7 +17,7 @@ media_library:
   output_filename_only: false
   config:
     cloud_name: dzkjoraha
-    api_key: "REPLACE_WITH_CLOUDINARY_API_KEY"
+    api_key: "761676451777859"
     multiple: false
 
 media_folder: public/uploads

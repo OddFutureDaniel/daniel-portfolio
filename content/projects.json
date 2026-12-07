@@ -4,7 +4,19 @@
     {
       "carousel": {
         "frameHeight": 385,
-        "mobileFrameHeight": 400
+        "mobileFrameHeight": 400,
+        "items": [
+          {
+            "type": "image",
+            "src": "https://res.cloudinary.com/dzkjoraha/image/upload/v1796682617/sdfeagffgqe_dcttxu.png",
+            "poster": "https://res.cloudinary.com/dzkjoraha/image/upload/v1796682618/fqewfefasfafasgf_vkgnov.png"
+          },
+          {
+            "type": "image",
+            "src": "https://res.cloudinary.com/dzkjoraha/image/upload/v1796682722/Screenshot_2026-12-07_at_22.18.58_zjwa71.png",
+            "poster": "https://res.cloudinary.com/dzkjoraha/image/upload/v1796682765/Screenshot_2026-12-07_at_22.19.36_agah78.png"
+          }
+        ]
       },
       "client": "Dermapure Clinical LTD",
       "year": "2026",

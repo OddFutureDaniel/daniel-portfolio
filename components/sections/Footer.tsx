@@ -53,6 +53,8 @@ export default function Footer() {
             onMouseLeave={() => setShowFrame(false)}
           >
             <span className="uppercase !mb-8">select clients</span>
+            <p>Dermapure Clinical LTD</p>
+            <p>DermaQuest</p>
             <p>SkynMaps</p>
             <p>Jaffa Saba</p>
             <p>730Carlina</p>
@@ -65,7 +67,7 @@ export default function Footer() {
           {/* 2) Technologies */}
           <div className={colClasses}>
             <span className="uppercase !mb-8">technologies</span>
-            <p>Shopify</p>
+            <p>Shopify Plus</p>
             <p>Next.js</p>
             <p>React</p>
             <p>Vue.js</p>

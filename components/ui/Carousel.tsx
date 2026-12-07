@@ -5,7 +5,7 @@ interface CarouselItem {
   type: 'image' | 'video';
   src: string;
   alt?: string;
-  frameWidth: number;
+  frameWidth?: number;
   imageWidth?: number;
   poster?: string;
   mobile?: {
@@ -41,7 +41,16 @@ export function Carousel({
             ? item.mobile?.frameWidth ?? item.frameWidth
             : item.frameWidth;
 
-          const frameW = isMobile ? clamp(rawFrameW, 220, 420) : rawFrameW;
+          // No slot width set: the slot takes the image's own shape at the
+          // carousel height, so tall or narrow screenshots aren't cropped.
+          const fitToImage = rawFrameW === undefined;
+          const maxW = isMobile ? 420 : 1200;
+
+          const frameW = fitToImage
+            ? undefined
+            : isMobile
+              ? clamp(rawFrameW, 220, 420)
+              : rawFrameW;
 
           const rawImgW = isMobile
             ? item.mobile?.imageWidth ??
@@ -50,13 +59,21 @@ export function Carousel({
               item.frameWidth
             : item.imageWidth ?? item.frameWidth;
 
-          const imgW = isMobile ? clamp(rawImgW, 200, frameW) : rawImgW;
+          const imgW =
+            frameW === undefined
+              ? maxW
+              : isMobile
+                ? clamp(rawImgW ?? frameW, 200, frameW)
+                : rawImgW ?? frameW;
 
           return (
             <div
               key={index}
               className="shrink-0 bg-[#d9d9d9]/20 flex items-center justify-center overflow-hidden"
-              style={{ height: `${h}px`, width: `${frameW}px` }}
+              style={{
+                height: `${h}px`,
+                width: frameW === undefined ? undefined : `${frameW}px`,
+              }}
             >
               {item.type === 'image' ? (
                 <Image
@@ -66,8 +83,18 @@ export function Carousel({
                   height={h}
                   quality={100}
                   priority
-                  sizes={`(max-width: 768px) ${imgW}px, ${imgW}px`}
+                  // A fitted image's width depends on its shape; most are at
+                  // most twice as wide as tall, so size downloads for that.
+                  sizes={`${fitToImage ? Math.min(h * 2, maxW) : imgW}px`}
                   className="object-contain"
+                  // Fit inside the slot whatever the image's shape. Without
+                  // this the global img { height: auto } rule lets tall
+                  // images overflow the slot and get cropped.
+                  style={
+                    fitToImage
+                      ? { height: `${h}px`, width: 'auto', maxWidth: `${maxW}px` }
+                      : { height: `${h}px`, width: `${imgW}px`, maxWidth: '100%' }
+                  }
                 />
               ) : (
                 <video

@@ -94,7 +94,7 @@ collections:
                         widget: number
                         value_type: int
                         required: false
-                        hint: "Leave empty for the default: 600 for images, 650 for videos."
+                        hint: "Leave empty to fit the image's own shape (tall screenshots show in full). Videos default to 650."
                       - name: imageWidth
                         label: Media width inside the slot (desktop)
                         widget: number

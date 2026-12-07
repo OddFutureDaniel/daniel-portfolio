@@ -8,7 +8,9 @@ export type ProjectCarouselItem = {
   alt?: string;
   poster?: string;
 
-  frameWidth: number;
+  // Left out for images: the slot then takes the image's own shape, so
+  // tall screenshots show in full instead of being cropped.
+  frameWidth?: number;
   imageWidth?: number;
 
   mobile?: {
@@ -68,8 +70,9 @@ function toNumber(value: unknown, fallback: number) {
 function normaliseItem(item: RawItem): ProjectCarouselItem | null {
   if (!item.src) return null;
   const type = item.type === "video" ? "video" : "image";
-  const frameWidth = toNumber(item.frameWidth, type === "video" ? 650 : 600);
-  const imageWidth = toNumber(item.imageWidth, frameWidth);
+  const frameWidth =
+    type === "video" ? toNumber(item.frameWidth, 650) : toNumber(item.frameWidth, 0) || undefined;
+  const imageWidth = frameWidth ? toNumber(item.imageWidth, frameWidth) : undefined;
 
   return {
     type,

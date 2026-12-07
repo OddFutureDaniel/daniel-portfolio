@@ -33,43 +33,7 @@
       "description": "Ongoing web development for Dermapure, a national B2B skincare distributor. After migrating the store to Shopify Plus and launching a custom internal app that automates the team's daily tasks, Dermapure had its best month on record: orders up 27%, ordering clinics up 24% and net sales up 9% year on year."
     },
     {
-      "year": "2026",
-      "client": "Third Line",
-      "type": "Website/Identity",
-      "tech": "Next.js, Tailwind",
-      "description": "For Third Line, the redesign was driven by positioning with intention. A restrained, editorial layout was used to reflect how we approach digital work, prioritising pacing, hierarchy and authored structure over explanation.",
-      "carousel": {
-        "frameHeight": 385,
-        "mobileFrameHeight": 300,
-        "items": [
-          {
-            "type": "image",
-            "src": "https://res.cloudinary.com/dzkjoraha/image/upload/q_auto,f_auto/Screenshot_2026-02-05_at_17.56.07_ebxogo",
-            "alt": "Third Line Project",
-            "frameWidth": 650,
-            "imageWidth": 650,
-            "mobile": {
-              "frameWidth": 320,
-              "imageWidth": 320
-            }
-          },
-          {
-            "type": "video",
-            "poster": "https://res.cloudinary.com/dzkjoraha/video/upload/so_0,f_jpg,q_auto/freecompress-Screen_Recording_2026-02-05_at_17.52.05_q7byzp.jpg",
-            "src": "https://res.cloudinary.com/dzkjoraha/video/upload/fl_progressive,q_auto/freecompress-Screen_Recording_2026-02-05_at_17.52.05_q7byzp.mp4",
-            "alt": "Video of Jaffa Saba Portfolio Site",
-            "frameWidth": 660,
-            "imageWidth": 660,
-            "mobile": {
-              "frameWidth": 450,
-              "imageWidth": 390
-            }
-          }
-        ]
-      }
-    },
-    {
-      "year": "2025",
+      "year": "2024–Present",
       "client": "Jaffa Saba",
       "type": "Website",
       "tech": "Shopify",
@@ -107,6 +71,42 @@
             "alt": "Jaffa Saba Project",
             "frameWidth": 600,
             "imageWidth": 500
+          }
+        ]
+      }
+    },
+    {
+      "year": "2026",
+      "client": "Third Line",
+      "type": "Website/Identity",
+      "tech": "Next.js, Tailwind",
+      "description": "For Third Line, the redesign was driven by positioning with intention. A restrained, editorial layout was used to reflect how we approach digital work, prioritising pacing, hierarchy and authored structure over explanation.",
+      "carousel": {
+        "frameHeight": 385,
+        "mobileFrameHeight": 300,
+        "items": [
+          {
+            "type": "image",
+            "src": "https://res.cloudinary.com/dzkjoraha/image/upload/q_auto,f_auto/Screenshot_2026-02-05_at_17.56.07_ebxogo",
+            "alt": "Third Line Project",
+            "frameWidth": 650,
+            "imageWidth": 650,
+            "mobile": {
+              "frameWidth": 320,
+              "imageWidth": 320
+            }
+          },
+          {
+            "type": "video",
+            "poster": "https://res.cloudinary.com/dzkjoraha/video/upload/so_0,f_jpg,q_auto/freecompress-Screen_Recording_2026-02-05_at_17.52.05_q7byzp.jpg",
+            "src": "https://res.cloudinary.com/dzkjoraha/video/upload/fl_progressive,q_auto/freecompress-Screen_Recording_2026-02-05_at_17.52.05_q7byzp.mp4",
+            "alt": "Video of Jaffa Saba Portfolio Site",
+            "frameWidth": 660,
+            "imageWidth": 660,
+            "mobile": {
+              "frameWidth": 450,
+              "imageWidth": 390
+            }
           }
         ]
       }

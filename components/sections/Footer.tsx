@@ -10,6 +10,7 @@ export default function Footer() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const images = [
+    '/clients/DermapureLogo.png',
     'https://res.cloudinary.com/dzkjoraha/image/upload/q_auto,f_auto/SkynMapsLogo_mwcvvk',
     'https://res.cloudinary.com/dzkjoraha/image/upload/q_auto,f_auto/730CarlinaLogo_w7cj6k',
     'https://res.cloudinary.com/dzkjoraha/image/upload/q_auto,f_auto/JaffaSabaLogo_c4fghf',

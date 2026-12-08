@@ -39,7 +39,7 @@ collections:
         fields:
           - name: lastUpdated
             label: Last update
-            hint: Shown under the list as "LAST UPDATE". Change it when you add an entry.
+            hint: Shown under the list as "LAST UPDATE". Set to today automatically every time you publish a change.
             widget: datetime
             format: YYYY-MM-DD
             date_format: DD MMM YYYY

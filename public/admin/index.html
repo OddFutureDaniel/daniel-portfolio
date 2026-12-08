@@ -10,5 +10,19 @@
   <body>
     <!-- Decap CMS: a form-based editor that saves changes to GitHub. -->
     <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+    <script>
+      // Every save of the portfolio entries stamps today's date (UK time) as
+      // "Last update", so the date under the list on the site stays current.
+      CMS.registerEventListener({
+        name: 'preSave',
+        handler: function (ctx) {
+          var entry = ctx.entry;
+          var data = entry.get('data');
+          if (entry.get('collection') !== 'portfolio') return data;
+          var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+          return data.set('lastUpdated', today);
+        },
+      });
+    </script>
   </body>
 </html>
